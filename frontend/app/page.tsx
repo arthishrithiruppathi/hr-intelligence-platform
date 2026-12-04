@@ -4,7 +4,7 @@
 import { useEffect, useState } from "react";
 import Header from "../components/Header";
 import StatCard from "../components/StatCard";
-
+import { API_BASE_URL } from "../lib/api";
 interface Employee {
   EmployeeID: string;
   predicted_attrition?: string;
@@ -24,7 +24,7 @@ export default function DashboardPage() {
     async function fetchEmployees() {
       try {
         const response = await fetch(
-          "http://127.0.0.1:8000/api/employees",
+          "`${API_BASE_URL}/api/employees`,",
           { cache: "no-store" }
         );
 

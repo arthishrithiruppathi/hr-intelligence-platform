@@ -1,7 +1,7 @@
 "use client";
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import Header from "../../components/Header";
-
+import { API_BASE_URL } from "../../lib/api";
 interface PredictionRow {
   EmployeeID?: string | number;
   employee_id?: string | number;
@@ -45,7 +45,7 @@ export default function PredictionPage() {
       formData.append("file", file);
 
       const response = await fetch(
-        "http://127.0.0.1:8000/api/predict-csv",
+        "`${API_BASE_URL}/api/predict-csv`",
         { method: "POST",
           body: formData,      }  );
 

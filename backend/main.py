@@ -1,13 +1,11 @@
 from pathlib import Path
 from io import BytesIO
+import os
 import json
-
 import joblib
 import pandas as pd
-
 from fastapi import FastAPI, UploadFile, File, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-
 
 BASE_DIR = Path(__file__).parent
 MODEL_PATH = BASE_DIR / "ml" / "artifacts" / "validated_model.pkl"
@@ -32,9 +30,17 @@ app = FastAPI(
     version="1.0.0"
 )
 
+allowed_origins = [
+    origin.strip().rstrip("/")
+    for origin in os.getenv(
+        "FRONTEND_URL",
+        "http://localhost:3000"
+    ).split(",")
+]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000"],
+    allow_origins=allowed_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import Header from "../../components/Header";
-
+import { API_BASE_URL } from "../../lib/api";
 interface Employee {
   EmployeeID: string;
   Department?: string;
@@ -22,7 +22,7 @@ export default function AttritionPage() {
     async function loadData() {
       try {
         const response = await fetch(
-          "http://127.0.0.1:8000/api/employees");
+          "`${API_BASE_URL}/api/employees`");
 
         if (!response.ok) {
           throw new Error("Unable to load employee analysis.");}

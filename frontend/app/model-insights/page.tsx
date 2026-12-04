@@ -1,6 +1,6 @@
 
 "use client";
-
+import { API_BASE_URL } from "../../lib/api";
 import { useEffect, useState } from "react";
 import Header from "../../components/Header";
 
@@ -42,7 +42,7 @@ export default function ModelInsightsPage() {
     async function fetchModelInfo() {
       try {
         const response = await fetch(
-          "http://127.0.0.1:8000/api/model-info",
+          "`${API_BASE_URL}/api/model-info`",
           { cache: "no-store" }
         );
 

@@ -1,4 +1,5 @@
 "use client";
+import { API_BASE_URL } from "../../lib/api";
 import { useEffect, useMemo, useState } from "react";
 import Header from "../../components/Header";
 type Employee = Record<string, string | number | null>;
@@ -12,7 +13,7 @@ export default function EmployeesPage() {
     async function loadEmployees() {
       try {
         const response = await fetch(
-          "http://127.0.0.1:8000/api/employees"
+          "`${API_BASE_URL}/api/employees`"
         );
 
         if (!response.ok) {
