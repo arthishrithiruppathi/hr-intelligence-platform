@@ -22,7 +22,7 @@ export default function AttritionPage() {
     async function loadData() {
       try {
         const response = await fetch(
-          "`${API_BASE_URL}/api/employees`");
+          `${API_BASE_URL}/api/employees`);
 
         if (!response.ok) {
           throw new Error("Unable to load employee analysis.");}

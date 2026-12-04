@@ -42,7 +42,7 @@ export default function ModelInsightsPage() {
     async function fetchModelInfo() {
       try {
         const response = await fetch(
-          "`${API_BASE_URL}/api/model-info`",
+          `${API_BASE_URL}/api/model-info`,
           { cache: "no-store" }
         );
 

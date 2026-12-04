@@ -24,7 +24,7 @@ export default function DashboardPage() {
     async function fetchEmployees() {
       try {
         const response = await fetch(
-          "`${API_BASE_URL}/api/employees`,",
+          `${API_BASE_URL}/api/employees`,
           { cache: "no-store" }
         );
 

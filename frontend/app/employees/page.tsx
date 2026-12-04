@@ -13,7 +13,7 @@ export default function EmployeesPage() {
     async function loadEmployees() {
       try {
         const response = await fetch(
-          "`${API_BASE_URL}/api/employees`"
+          `${API_BASE_URL}/api/employees`
         );
 
         if (!response.ok) {

@@ -45,7 +45,7 @@ export default function PredictionPage() {
       formData.append("file", file);
 
       const response = await fetch(
-        "`${API_BASE_URL}/api/predict-csv`",
+        `${API_BASE_URL}/api/predict-csv`,
         { method: "POST",
           body: formData,      }  );
 
